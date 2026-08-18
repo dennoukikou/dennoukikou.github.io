@@ -8,10 +8,6 @@
 
 <meta name="description" content="電脳機巧は、小規模事業者の面倒な業務をAI・IT・自動化技術で仕組み化します。">
 
-<script>
-const CONTACT_URL = "https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor";
-</script>
-
 <style>
 
 * {
@@ -48,9 +44,9 @@ a {
     margin: 0 auto;
 }
 
-/* =====================
+/* =========================
    HEADER
-===================== */
+========================= */
 
 header {
     position: fixed;
@@ -58,7 +54,7 @@ header {
     width: 100%;
     z-index: 1000;
 
-    background: rgba(8,8,8,0.85);
+    background: rgba(8,8,8,0.88);
     backdrop-filter: blur(12px);
 
     border-bottom: 1px solid #222;
@@ -79,7 +75,7 @@ header {
 }
 
 .logo span {
-    font-size: 11px;
+    font-size: 10px;
     color: #888;
     display: block;
     letter-spacing: 0.2em;
@@ -96,9 +92,9 @@ nav a:hover {
     color: white;
 }
 
-/* =====================
+/* =========================
    HERO
-===================== */
+========================= */
 
 .hero {
     min-height: 100vh;
@@ -116,17 +112,20 @@ nav a:hover {
     content: "";
 
     position: absolute;
-    width: 500px;
-    height: 500px;
+
+    width: 550px;
+    height: 550px;
 
     background: radial-gradient(
         circle,
-        rgba(100,255,190,0.08),
+        rgba(100,255,190,0.09),
         transparent 70%
     );
 
-    top: 10%;
-    right: -100px;
+    top: 5%;
+    right: -150px;
+
+    pointer-events: none;
 }
 
 .hero-content {
@@ -136,15 +135,21 @@ nav a:hover {
 
 .hero-label {
     color: #7affc1;
+
     font-size: 13px;
+
     letter-spacing: 0.25em;
+
     margin-bottom: 25px;
 }
 
 .hero h1 {
     font-size: clamp(42px, 7vw, 86px);
+
     line-height: 1.15;
+
     letter-spacing: -0.03em;
+
     margin-bottom: 30px;
 }
 
@@ -154,8 +159,11 @@ nav a:hover {
 
 .hero p {
     color: #aaa;
+
     font-size: 17px;
-    max-width: 600px;
+
+    max-width: 620px;
+
     margin-bottom: 40px;
 }
 
@@ -165,9 +173,11 @@ nav a:hover {
     padding: 15px 30px;
 
     border: 1px solid #7affc1;
+
     color: #7affc1;
 
     font-size: 14px;
+
     letter-spacing: 0.1em;
 
     transition: 0.3s;
@@ -175,12 +185,13 @@ nav a:hover {
 
 .btn:hover {
     background: #7affc1;
+
     color: #080808;
 }
 
-/* =====================
+/* =========================
    SECTION
-===================== */
+========================= */
 
 section {
     padding: 120px 0;
@@ -190,25 +201,33 @@ section {
 
 .section-number {
     color: #7affc1;
+
     font-size: 12px;
+
     letter-spacing: 0.2em;
+
     margin-bottom: 15px;
 }
 
 section h2 {
     font-size: clamp(30px, 5vw, 50px);
+
+    line-height: 1.3;
+
     margin-bottom: 25px;
 }
 
 .section-description {
     color: #999;
-    max-width: 650px;
+
+    max-width: 680px;
+
     margin-bottom: 60px;
 }
 
-/* =====================
+/* =========================
    PROBLEM
-===================== */
+========================= */
 
 .problem-grid {
     display: grid;
@@ -221,30 +240,41 @@ section h2 {
 
 .problem {
     border: 1px solid #242424;
+
     padding: 30px;
 
     background: #0d0d0d;
+
+    transition: 0.3s;
+}
+
+.problem:hover {
+    border-color: #444;
 }
 
 .problem-number {
     color: #555;
+
     font-size: 12px;
+
     margin-bottom: 15px;
 }
 
 .problem h3 {
     font-size: 18px;
+
     margin-bottom: 10px;
 }
 
 .problem p {
     color: #888;
+
     font-size: 14px;
 }
 
-/* =====================
-   SERVICES
-===================== */
+/* =========================
+   SERVICE
+========================= */
 
 .services {
     display: grid;
@@ -272,28 +302,33 @@ section h2 {
 
 .service:hover {
     transform: translateY(-5px);
+
     border-color: #7affc1;
 }
 
 .service-number {
     font-size: 13px;
+
     color: #7affc1;
+
     margin-bottom: 20px;
 }
 
 .service h3 {
     font-size: 24px;
+
     margin-bottom: 15px;
 }
 
 .service p {
     color: #888;
+
     font-size: 14px;
 }
 
-/* =====================
+/* =========================
    FLOW
-===================== */
+========================= */
 
 .flow {
     display: grid;
@@ -312,22 +347,25 @@ section h2 {
 
 .flow-number {
     color: #7affc1;
+
     font-size: 12px;
 }
 
 .flow h3 {
     font-size: 16px;
+
     margin-top: 10px;
 }
 
 .flow p {
     color: #777;
+
     font-size: 12px;
 }
 
-/* =====================
+/* =========================
    PRICE
-===================== */
+========================= */
 
 .price-grid {
     display: grid;
@@ -340,6 +378,7 @@ section h2 {
 
 .price {
     border: 1px solid #292929;
+
     padding: 35px;
 }
 
@@ -349,18 +388,21 @@ section h2 {
 
 .price-value {
     font-size: 28px;
+
     color: #7affc1;
+
     margin-bottom: 15px;
 }
 
 .price p {
     color: #888;
+
     font-size: 13px;
 }
 
-/* =====================
+/* =========================
    CTA
-===================== */
+========================= */
 
 .cta {
     text-align: center;
@@ -374,25 +416,27 @@ section h2 {
 
 .cta p {
     color: #999;
+
     margin-bottom: 40px;
 }
 
-/* =====================
+/* =========================
    FOOTER
-===================== */
+========================= */
 
 footer {
     padding: 50px 0;
 
     color: #666;
+
     font-size: 12px;
 
     text-align: center;
 }
 
-/* =====================
+/* =========================
    MOBILE
-===================== */
+========================= */
 
 @media (max-width: 700px) {
 
@@ -423,6 +467,7 @@ footer {
 
     .flow {
         grid-template-columns: 1fr;
+
         gap: 25px;
     }
 
@@ -464,7 +509,9 @@ footer {
 </header>
 
 
-<!-- HERO -->
+<!-- =========================
+     HERO
+========================= -->
 
 <section class="hero">
 
@@ -484,7 +531,12 @@ BUSINESS AUTOMATION
 AI・IT・自動化技術で仕組みに変える。
 </p>
 
-<a href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor" class="btn">
+<a
+href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor"
+class="btn"
+target="_blank"
+rel="noopener"
+>
 無料相談はこちら →
 </a>
 
@@ -493,7 +545,9 @@ AI・IT・自動化技術で仕組みに変える。
 </section>
 
 
-<!-- ABOUT -->
+<!-- =========================
+     ABOUT
+========================= -->
 
 <section id="about">
 
@@ -527,7 +581,9 @@ Excel、Googleスプレッドシート、
 </section>
 
 
-<!-- PROBLEM -->
+<!-- =========================
+     PROBLEM
+========================= -->
 
 <section>
 
@@ -546,7 +602,9 @@ Excel、Googleスプレッドシート、
 
 <div class="problem">
 
-<div class="problem-number">01</div>
+<div class="problem-number">
+01
+</div>
 
 <h3>
 毎日同じ入力作業
@@ -562,7 +620,9 @@ Excelやスプレッドシートへの
 
 <div class="problem">
 
-<div class="problem-number">02</div>
+<div class="problem-number">
+02
+</div>
 
 <h3>
 面倒な集計作業
@@ -578,7 +638,9 @@ Excelやスプレッドシートへの
 
 <div class="problem">
 
-<div class="problem-number">03</div>
+<div class="problem-number">
+03
+</div>
 
 <h3>
 同じ文章を何度も作る
@@ -594,7 +656,9 @@ AIを活用して、
 
 <div class="problem">
 
-<div class="problem-number">04</div>
+<div class="problem-number">
+04
+</div>
 
 <h3>
 人にしか分からない仕事
@@ -614,7 +678,9 @@ AIを活用して、
 </section>
 
 
-<!-- SERVICE -->
+<!-- =========================
+     SERVICE
+========================= -->
 
 <section id="service">
 
@@ -719,7 +785,9 @@ ChatGPTなどのAIを活用し、
 </section>
 
 
-<!-- FLOW -->
+<!-- =========================
+     FLOW
+========================= -->
 
 <section id="flow">
 
@@ -738,7 +806,9 @@ ChatGPTなどのAIを活用し、
 
 <div class="flow-item">
 
-<div class="flow-number">01</div>
+<div class="flow-number">
+01
+</div>
 
 <h3>
 相談
@@ -754,7 +824,9 @@ ChatGPTなどのAIを活用し、
 
 <div class="flow-item">
 
-<div class="flow-number">02</div>
+<div class="flow-number">
+02
+</div>
 
 <h3>
 ヒアリング
@@ -770,7 +842,9 @@ ChatGPTなどのAIを活用し、
 
 <div class="flow-item">
 
-<div class="flow-number">03</div>
+<div class="flow-number">
+03
+</div>
 
 <h3>
 改善提案
@@ -786,7 +860,9 @@ ChatGPTなどのAIを活用し、
 
 <div class="flow-item">
 
-<div class="flow-number">04</div>
+<div class="flow-number">
+04
+</div>
 
 <h3>
 構築
@@ -802,7 +878,9 @@ ChatGPTなどのAIを活用し、
 
 <div class="flow-item">
 
-<div class="flow-number">05</div>
+<div class="flow-number">
+05
+</div>
 
 <h3>
 運用
@@ -823,7 +901,9 @@ ChatGPTなどのAIを活用し、
 </section>
 
 
-<!-- PRICE -->
+<!-- =========================
+     PRICE
+========================= -->
 
 <section id="price">
 
@@ -907,7 +987,9 @@ ChatGPTなどのAIを活用し、
 </section>
 
 
-<!-- CONTACT -->
+<!-- =========================
+     CONTACT
+========================= -->
 
 <section id="contact" class="cta">
 
@@ -926,7 +1008,12 @@ ChatGPTなどのAIを活用し、
 まずはお気軽にご相談ください。
 </p>
 
-<a href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor" class="btn">
+<a
+href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor"
+class="btn"
+target="_blank"
+rel="noopener"
+>
 無料相談はこちら →
 </a>
 
@@ -934,6 +1021,10 @@ ChatGPTなどのAIを活用し、
 
 </section>
 
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
 
@@ -950,7 +1041,6 @@ ChatGPTなどのAIを活用し、
 </div>
 
 </footer>
-
 
 </body>
 </html>
