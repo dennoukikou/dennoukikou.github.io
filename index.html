@@ -1,14 +1,952 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>電脳機巧</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>電脳機巧｜業務改善・業務自動化</title>
+
+<meta name="description" content="電脳機巧は、小規模事業者の面倒な業務をAI・IT・自動化技術で仕組み化します。">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        sans-serif;
+
+    background: #080808;
+    color: #f5f5f5;
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+/* =====================
+   HEADER
+===================== */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid #222;
+}
+
+.header-inner {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.logo span {
+    font-size: 11px;
+    color: #888;
+    display: block;
+    letter-spacing: 0.2em;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* =====================
+   HERO
+===================== */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+
+    border-bottom: 1px solid #222;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    width: 500px;
+    height: 500px;
+
+    background: radial-gradient(
+        circle,
+        rgba(100,255,190,0.08),
+        transparent 70%
+    );
+
+    top: 10%;
+    right: -100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    color: #7affc1;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 86px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 30px;
+}
+
+.hero h1 span {
+    color: #7affc1;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: 17px;
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 15px 30px;
+
+    border: 1px solid #7affc1;
+    color: #7affc1;
+
+    font-size: 14px;
+    letter-spacing: 0.1em;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #7affc1;
+    color: #080808;
+}
+
+/* =====================
+   SECTION
+===================== */
+
+section {
+    padding: 120px 0;
+
+    border-bottom: 1px solid #222;
+}
+
+.section-number {
+    color: #7affc1;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    margin-bottom: 15px;
+}
+
+section h2 {
+    font-size: clamp(30px, 5vw, 50px);
+    margin-bottom: 25px;
+}
+
+.section-description {
+    color: #999;
+    max-width: 650px;
+    margin-bottom: 60px;
+}
+
+/* =====================
+   PROBLEM
+===================== */
+
+.problem-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+.problem {
+    border: 1px solid #242424;
+    padding: 30px;
+
+    background: #0d0d0d;
+}
+
+.problem-number {
+    color: #555;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.problem h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.problem p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* =====================
+   SERVICES
+===================== */
+
+.services {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+.service {
+    padding: 40px;
+
+    border: 1px solid #252525;
+
+    background:
+        linear-gradient(
+            135deg,
+            #101010,
+            #090909
+        );
+
+    transition: 0.3s;
+}
+
+.service:hover {
+    transform: translateY(-5px);
+    border-color: #7affc1;
+}
+
+.service-number {
+    font-size: 13px;
+    color: #7affc1;
+    margin-bottom: 20px;
+}
+
+.service h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.service p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* =====================
+   FLOW
+===================== */
+
+.flow {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 10px;
+}
+
+.flow-item {
+    padding: 25px 15px;
+
+    border-top: 1px solid #444;
+}
+
+.flow-number {
+    color: #7affc1;
+    font-size: 12px;
+}
+
+.flow h3 {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.flow p {
+    color: #777;
+    font-size: 12px;
+}
+
+/* =====================
+   PRICE
+===================== */
+
+.price-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.price {
+    border: 1px solid #292929;
+    padding: 35px;
+}
+
+.price h3 {
+    margin-bottom: 20px;
+}
+
+.price-value {
+    font-size: 28px;
+    color: #7affc1;
+    margin-bottom: 15px;
+}
+
+.price p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* =====================
+   CTA
+===================== */
+
+.cta {
+    text-align: center;
+
+    padding: 150px 0;
+}
+
+.cta h2 {
+    margin-bottom: 25px;
+}
+
+.cta p {
+    color: #999;
+    margin-bottom: 40px;
+}
+
+/* =====================
+   FOOTER
+===================== */
+
+footer {
+    padding: 50px 0;
+
+    color: #666;
+    font-size: 12px;
+
+    text-align: center;
+}
+
+/* =====================
+   MOBILE
+===================== */
+
+@media (max-width: 700px) {
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .problem-grid,
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .flow {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .price-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service {
+        padding: 30px;
+    }
+
+}
+
+</style>
 </head>
+
+
 <body>
 
-    <h1>電脳機巧</h1>
-    <p>仕事の仕組みを、巧くする。</p>
+<header>
+
+<div class="container header-inner">
+
+<div class="logo">
+電脳機巧
+<span>DENNOU KIKOU</span>
+</div>
+
+<nav>
+<a href="#about">ABOUT</a>
+<a href="#service">SERVICE</a>
+<a href="#flow">FLOW</a>
+<a href="#price">PRICE</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<div class="hero-label">
+BUSINESS AUTOMATION
+</div>
+
+<h1>
+仕事の仕組みを、<br>
+<span>巧くする。</span>
+</h1>
+
+<p>
+小さな会社の「面倒な仕事」を、
+AI・IT・自動化技術で仕組みに変える。
+</p>
+
+<a href="#contact" class="btn">
+無料相談はこちら →
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container">
+
+<div class="section-number">
+01 / ABOUT
+</div>
+
+<h2>
+AIを導入するだけでは、<br>
+仕事は変わらない。
+</h2>
+
+<p class="section-description">
+
+電脳機巧は、
+AIそのものを売るのではなく、
+「仕事の仕組み」を改善します。
+
+Excel、Googleスプレッドシート、
+定型作業、情報整理など。
+
+今ある仕事を見直し、
+必要な部分を自動化・効率化します。
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- PROBLEM -->
+
+<section>
+
+<div class="container">
+
+<div class="section-number">
+02 / PROBLEM
+</div>
+
+<h2>
+こんな仕事、<br>
+まだ人がやっていませんか？
+</h2>
+
+<div class="problem-grid">
+
+<div class="problem">
+
+<div class="problem-number">01</div>
+
+<h3>
+毎日同じ入力作業
+</h3>
+
+<p>
+Excelやスプレッドシートへの
+繰り返し入力を自動化します。
+</p>
+
+</div>
+
+
+<div class="problem">
+
+<div class="problem-number">02</div>
+
+<h3>
+面倒な集計作業
+</h3>
+
+<p>
+複数のデータをまとめ、
+自動で集計できる仕組みにします。
+</p>
+
+</div>
+
+
+<div class="problem">
+
+<div class="problem-number">03</div>
+
+<h3>
+同じ文章を何度も作る
+</h3>
+
+<p>
+AIを活用して、
+文章作成や情報整理を効率化します。
+</p>
+
+</div>
+
+
+<div class="problem">
+
+<div class="problem-number">04</div>
+
+<h3>
+人にしか分からない仕事
+</h3>
+
+<p>
+属人化している業務を整理し、
+誰でも対応できる仕組みにします。
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SERVICE -->
+
+<section id="service">
+
+<div class="container">
+
+<div class="section-number">
+03 / SERVICE
+</div>
+
+<h2>
+電脳機巧ができること
+</h2>
+
+<p class="section-description">
+現在の業務をヒアリングし、
+「どこを変えれば楽になるか」を考えます。
+</p>
+
+
+<div class="services">
+
+
+<div class="service">
+
+<div class="service-number">
+SERVICE 01
+</div>
+
+<h3>
+業務分析
+</h3>
+
+<p>
+現在行っている作業を整理し、
+無駄・重複・自動化できる部分を
+見つけます。
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="service-number">
+SERVICE 02
+</div>
+
+<h3>
+業務自動化
+</h3>
+
+<p>
+GoogleスプレッドシートやGAS、
+各種サービスを組み合わせ、
+繰り返し作業を自動化します。
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="service-number">
+SERVICE 03
+</div>
+
+<h3>
+データ・Excel改善
+</h3>
+
+<p>
+複雑なExcelやスプレッドシートを整理し、
+入力・集計・管理を効率化します。
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="service-number">
+SERVICE 04
+</div>
+
+<h3>
+AI活用による効率化
+</h3>
+
+<p>
+ChatGPTなどのAIを活用し、
+文章作成・情報整理・データ処理などを
+効率化します。
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FLOW -->
+
+<section id="flow">
+
+<div class="container">
+
+<div class="section-number">
+04 / FLOW
+</div>
+
+<h2>
+改善までの流れ
+</h2>
+
+<div class="flow">
+
+
+<div class="flow-item">
+
+<div class="flow-number">01</div>
+
+<h3>
+相談
+</h3>
+
+<p>
+まずは現在の
+お悩みをお聞きします。
+</p>
+
+</div>
+
+
+<div class="flow-item">
+
+<div class="flow-number">02</div>
+
+<h3>
+ヒアリング
+</h3>
+
+<p>
+実際の業務内容を
+確認します。
+</p>
+
+</div>
+
+
+<div class="flow-item">
+
+<div class="flow-number">03</div>
+
+<h3>
+改善提案
+</h3>
+
+<p>
+自動化・効率化できる
+部分をご提案します。
+</p>
+
+</div>
+
+
+<div class="flow-item">
+
+<div class="flow-number">04</div>
+
+<h3>
+構築
+</h3>
+
+<p>
+実際に仕組みを
+構築します。
+</p>
+
+</div>
+
+
+<div class="flow-item">
+
+<div class="flow-number">05</div>
+
+<h3>
+運用
+</h3>
+
+<p>
+導入後も必要に応じて
+サポートします。
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PRICE -->
+
+<section id="price">
+
+<div class="container">
+
+<div class="section-number">
+05 / PRICE
+</div>
+
+<h2>
+料金
+</h2>
+
+<p class="section-description">
+業務内容によって必要な作業が異なるため、
+まずは内容を確認した上でお見積もりします。
+</p>
+
+
+<div class="price-grid">
+
+
+<div class="price">
+
+<h3>
+業務改善相談
+</h3>
+
+<div class="price-value">
+無料
+</div>
+
+<p>
+まずは現在のお悩みを
+お聞かせください。
+</p>
+
+</div>
+
+
+<div class="price">
+
+<h3>
+業務改善・自動化
+</h3>
+
+<div class="price-value">
+30,000円〜
+</div>
+
+<p>
+業務内容・作業量に応じて
+個別にお見積もりします。
+</p>
+
+</div>
+
+
+<div class="price">
+
+<h3>
+継続サポート
+</h3>
+
+<div class="price-value">
+10,000円〜 / 月
+</div>
+
+<p>
+運用後の修正・改善・
+追加対応などをサポートします。
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="cta">
+
+<div class="container">
+
+<div class="section-number">
+06 / CONTACT
+</div>
+
+<h2>
+「これ、もっと楽にできない？」
+</h2>
+
+<p>
+そんな相談からでも構いません。
+まずはお気軽にご相談ください。
+</p>
+
+<a href="#" class="btn">
+無料相談はこちら →
+</a>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<div class="container">
+
+<p>
+電脳機巧
+</p>
+
+<p>
+© DENNOU KIKOU
+</p>
+
+</div>
+
+</footer>
+
 
 </body>
 </html>
