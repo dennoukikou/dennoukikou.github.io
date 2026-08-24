@@ -1,1046 +1,1918 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>電脳機巧｜業務改善・業務自動化</title>
+  <title>電脳機巧｜AI業務自動化・AI導入支援</title>
 
-<meta name="description" content="電脳機巧は、小規模事業者の面倒な業務をAI・IT・自動化技術で仕組み化します。">
+  <meta
+    name="description"
+    content="電脳機巧は、小規模事業者の面倒な業務をAI・IT・自動化技術で仕組み化します。業務診断、PoC、業務自動化、AI導入支援、運用保守まで一貫して支援します。"
+  >
 
-<style>
+  <meta name="theme-color" content="#080a09">
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <style>
+    :root {
+      --bg: #080a09;
+      --bg-soft: #0d100f;
+      --surface: #111513;
+      --surface-2: #151b18;
+      --line: #27302b;
+      --text: #f4f7f5;
+      --muted: #98a49f;
+      --muted-2: #69736f;
+      --accent: #73f2bb;
+      --accent-soft: rgba(115, 242, 187, 0.1);
+      --max-width: 1160px;
+    }
 
-html {
-    scroll-behavior: smooth;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body {
-    font-family:
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        var(--bg);
+      background-size: 72px 72px;
+      font-family:
         -apple-system,
         BlinkMacSystemFont,
         "Helvetica Neue",
         "Hiragino Kaku Gothic ProN",
         "Yu Gothic",
+        Meiryo,
         sans-serif;
-
-    background: #080808;
-    color: #f5f5f5;
-    line-height: 1.8;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.container {
-    width: min(1100px, 90%);
-    margin: 0 auto;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-
-    background: rgba(8,8,8,0.88);
-    backdrop-filter: blur(12px);
-
-    border-bottom: 1px solid #222;
-}
-
-.header-inner {
-    height: 70px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-}
-
-.logo span {
-    font-size: 10px;
-    color: #888;
-    display: block;
-    letter-spacing: 0.2em;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-    font-size: 13px;
-    color: #aaa;
-}
-
-nav a:hover {
-    color: white;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero {
-    min-height: 100vh;
-
-    display: flex;
-    align-items: center;
-
-    position: relative;
-    overflow: hidden;
-
-    border-bottom: 1px solid #222;
-}
-
-.hero::before {
-    content: "";
-
-    position: absolute;
-
-    width: 550px;
-    height: 550px;
-
-    background: radial-gradient(
-        circle,
-        rgba(100,255,190,0.09),
-        transparent 70%
-    );
-
-    top: 5%;
-    right: -150px;
-
-    pointer-events: none;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-}
-
-.hero-label {
-    color: #7affc1;
-
-    font-size: 13px;
-
-    letter-spacing: 0.25em;
-
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 7vw, 86px);
-
-    line-height: 1.15;
-
-    letter-spacing: -0.03em;
-
-    margin-bottom: 30px;
-}
-
-.hero h1 span {
-    color: #7affc1;
-}
-
-.hero p {
-    color: #aaa;
-
-    font-size: 17px;
-
-    max-width: 620px;
-
-    margin-bottom: 40px;
-}
-
-.btn {
-    display: inline-block;
-
-    padding: 15px 30px;
-
-    border: 1px solid #7affc1;
-
-    color: #7affc1;
-
-    font-size: 14px;
-
-    letter-spacing: 0.1em;
-
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #7affc1;
-
-    color: #080808;
-}
-
-/* =========================
-   SECTION
-========================= */
-
-section {
-    padding: 120px 0;
-
-    border-bottom: 1px solid #222;
-}
-
-.section-number {
-    color: #7affc1;
-
-    font-size: 12px;
-
-    letter-spacing: 0.2em;
-
-    margin-bottom: 15px;
-}
-
-section h2 {
-    font-size: clamp(30px, 5vw, 50px);
-
-    line-height: 1.3;
-
-    margin-bottom: 25px;
-}
-
-.section-description {
-    color: #999;
-
-    max-width: 680px;
-
-    margin-bottom: 60px;
-}
-
-/* =========================
-   PROBLEM
-========================= */
-
-.problem-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
-    gap: 15px;
-}
-
-.problem {
-    border: 1px solid #242424;
-
-    padding: 30px;
-
-    background: #0d0d0d;
-
-    transition: 0.3s;
-}
-
-.problem:hover {
-    border-color: #444;
-}
-
-.problem-number {
-    color: #555;
-
-    font-size: 12px;
-
-    margin-bottom: 15px;
-}
-
-.problem h3 {
-    font-size: 18px;
-
-    margin-bottom: 10px;
-}
-
-.problem p {
-    color: #888;
-
-    font-size: 14px;
-}
-
-/* =========================
-   SERVICE
-========================= */
-
-.services {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
-    gap: 20px;
-}
-
-.service {
-    padding: 40px;
-
-    border: 1px solid #252525;
-
-    background:
-        linear-gradient(
-            135deg,
-            #101010,
-            #090909
-        );
-
-    transition: 0.3s;
-}
-
-.service:hover {
-    transform: translateY(-5px);
-
-    border-color: #7affc1;
-}
-
-.service-number {
-    font-size: 13px;
-
-    color: #7affc1;
-
-    margin-bottom: 20px;
-}
-
-.service h3 {
-    font-size: 24px;
-
-    margin-bottom: 15px;
-}
-
-.service p {
-    color: #888;
-
-    font-size: 14px;
-}
-
-/* =========================
-   FLOW
-========================= */
-
-.flow {
-    display: grid;
-
-    grid-template-columns:
-        repeat(5, 1fr);
-
-    gap: 10px;
-}
-
-.flow-item {
-    padding: 25px 15px;
-
-    border-top: 1px solid #444;
-}
-
-.flow-number {
-    color: #7affc1;
-
-    font-size: 12px;
-}
-
-.flow h3 {
-    font-size: 16px;
-
-    margin-top: 10px;
-}
-
-.flow p {
-    color: #777;
-
-    font-size: 12px;
-}
-
-/* =========================
-   PRICE
-========================= */
-
-.price-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 20px;
-}
-
-.price {
-    border: 1px solid #292929;
-
-    padding: 35px;
-}
-
-.price h3 {
-    margin-bottom: 20px;
-}
-
-.price-value {
-    font-size: 28px;
-
-    color: #7affc1;
-
-    margin-bottom: 15px;
-}
-
-.price p {
-    color: #888;
-
-    font-size: 13px;
-}
-
-/* =========================
-   CTA
-========================= */
-
-.cta {
-    text-align: center;
-
-    padding: 150px 0;
-}
-
-.cta h2 {
-    margin-bottom: 25px;
-}
-
-.cta p {
-    color: #999;
-
-    margin-bottom: 40px;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    padding: 50px 0;
-
-    color: #666;
-
-    font-size: 12px;
-
-    text-align: center;
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 700px) {
-
-    nav {
-        display: none;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
 
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      top: -250px;
+      right: -250px;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(115, 242, 187, 0.09),
+        transparent 68%
+      );
+      pointer-events: none;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      color: #06110c;
+      background: var(--accent);
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .eyebrow,
+    .section-number,
+    .label {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      line-height: 1.5;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    /* HEADER */
+
+    header {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      right: 0;
+      left: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 10, 9, 0.86);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 30px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+    }
+
+    .logo-mark::before,
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .logo-mark::before {
+      inset: 5px;
+      background: var(--accent);
+    }
+
+    .logo-mark::after {
+      inset: 9px;
+      background: var(--bg);
+    }
+
+    .logo-copy {
+      display: grid;
+      line-height: 1.2;
+    }
+
+    .logo-copy strong {
+      font-size: 18px;
+      letter-spacing: 0.14em;
+    }
+
+    .logo-copy small {
+      color: var(--muted-2);
+      font-size: 8px;
+      letter-spacing: 0.24em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    nav .nav-cta {
+      padding: 10px 17px;
+      color: var(--accent);
+      border: 1px solid rgba(115, 242, 187, 0.55);
+      transition:
+        color 0.2s ease,
+        background 0.2s ease;
+    }
+
+    nav .nav-cta:hover {
+      color: #06110c;
+      background: var(--accent);
+    }
+
+    .menu-button {
+      display: none;
+      width: 44px;
+      height: 44px;
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-button span,
+    .menu-button::before,
+    .menu-button::after {
+      display: block;
+      width: 18px;
+      height: 1px;
+      margin: 5px auto;
+      background: currentColor;
+      transition: 0.2s ease;
+    }
+
+    .menu-button::before,
+    .menu-button::after {
+      content: "";
+    }
+
+    .menu-open .menu-button span {
+      opacity: 0;
+    }
+
+    .menu-open .menu-button::before {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-open .menu-button::after {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* HERO */
+
     .hero {
-        min-height: 90vh;
+      position: relative;
+      display: grid;
+      align-items: center;
+      min-height: 100vh;
+      padding: 140px 0 90px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 16%;
+      right: -130px;
+      width: min(42vw, 540px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(115, 242, 187, 0.13);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 55px rgba(115, 242, 187, 0.025),
+        0 0 0 110px rgba(115, 242, 187, 0.018);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.5fr);
+      align-items: end;
+      gap: clamp(50px, 8vw, 120px);
+    }
+
+    .hero .eyebrow {
+      margin-bottom: 24px;
     }
 
     .hero h1 {
-        font-size: 48px;
+      max-width: 850px;
+      font-size: clamp(48px, 7.3vw, 92px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.055em;
     }
 
-    .hero p {
-        font-size: 15px;
+    .hero h1 span {
+      color: var(--accent);
     }
+
+    .hero-lead {
+      max-width: 700px;
+      margin-top: 32px;
+      color: #b1bbb6;
+      font-size: clamp(16px, 1.6vw, 19px);
+      line-height: 2;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 13px 25px;
+      color: #06110c;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #9affd2;
+    }
+
+    .button-secondary {
+      color: var(--text);
+      border-color: var(--line);
+      background: transparent;
+    }
+
+    .button-secondary:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-side {
+      padding-left: 26px;
+      border-left: 1px solid var(--line);
+    }
+
+    .hero-side p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hero-side strong {
+      display: block;
+      margin: 8px 0 28px;
+      font-size: clamp(23px, 3vw, 34px);
+      line-height: 1.4;
+    }
+
+    /* STATS */
+
+    .stats {
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 16, 15, 0.75);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      min-height: 145px;
+      padding: 29px 27px;
+      border-left: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      margin: 6px 0;
+      color: var(--accent);
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.3;
+    }
+
+    .stat p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* COMMON SECTION */
 
     section {
-        padding: 80px 0;
+      padding: clamp(90px, 10vw, 145px) 0;
+      border-bottom: 1px solid var(--line);
     }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: clamp(35px, 8vw, 120px);
+      margin-bottom: clamp(50px, 7vw, 80px);
+    }
+
+    .section-head h2 {
+      margin-top: 16px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.28;
+      letter-spacing: -0.035em;
+    }
+
+    .section-description {
+      max-width: 650px;
+      padding-top: 38px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* PRINCIPLE */
+
+    .principle {
+      background:
+        linear-gradient(120deg, rgba(115, 242, 187, 0.04), transparent 45%),
+        var(--bg-soft);
+    }
+
+    .principle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      gap: clamp(38px, 6vw, 85px);
+    }
+
+    .principle-divider {
+      width: 1px;
+      min-height: 210px;
+      background: linear-gradient(
+        transparent,
+        var(--line),
+        transparent
+      );
+    }
+
+    .principle-block {
+      padding: 20px 0;
+    }
+
+    .principle-block h3 {
+      margin: 18px 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.3;
+    }
+
+    .principle-block p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* CARDS */
 
     .problem-grid,
-    .services {
-        grid-template-columns: 1fr;
+    .service-grid,
+    .price-grid {
+      display: grid;
+      gap: 16px;
     }
 
-    .flow {
-        grid-template-columns: 1fr;
-
-        gap: 25px;
+    .problem-grid {
+      grid-template-columns: repeat(3, 1fr);
     }
+
+    .service-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      position: relative;
+      min-height: 225px;
+      padding: 30px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(13, 16, 15, 0.86);
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: #3a4942;
+      transform: translateY(-4px);
+    }
+
+    .card:hover::before {
+      width: 100%;
+    }
+
+    .card-number {
+      color: var(--muted-2);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+    }
+
+    .card h3 {
+      margin: 26px 0 12px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .service-card {
+      min-height: 310px;
+      padding: clamp(30px, 4vw, 46px);
+      background:
+        linear-gradient(
+          135deg,
+          rgba(115, 242, 187, 0.055),
+          transparent 55%
+        ),
+        var(--surface);
+    }
+
+    .service-card h3 {
+      margin-top: 32px;
+      font-size: clamp(24px, 3vw, 32px);
+    }
+
+    .service-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 22px;
+      list-style: none;
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 18px;
+      color: #aeb8b3;
+      font-size: 13px;
+    }
+
+    .service-list li::before {
+      content: "";
+      position: absolute;
+      top: 0.9em;
+      left: 0;
+      width: 7px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* FLOW */
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .flow-item {
+      position: relative;
+      padding: 28px 20px 8px 0;
+    }
+
+    .flow-item:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 25px;
+      right: 12px;
+      color: var(--accent);
+    }
+
+    .flow-item strong {
+      display: block;
+      margin: 10px 0 8px;
+      font-size: 15px;
+    }
+
+    .flow-item p {
+      max-width: 130px;
+      color: var(--muted-2);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    /* CASE */
+
+    .case {
+      background: var(--bg-soft);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 16px;
+    }
+
+    .case-copy,
+    .case-flow {
+      padding: clamp(28px, 5vw, 52px);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .case-copy h3 {
+      margin: 20px 0;
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.35;
+    }
+
+    .case-copy p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .human-check {
+      margin-top: 28px;
+      padding: 18px 20px;
+      color: #d4ddd8;
+      border-left: 2px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 13px;
+    }
+
+    .case-flow {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      align-content: start;
+      gap: 10px;
+    }
+
+    .case-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 62px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      font-size: 12px;
+    }
+
+    .case-step span {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      color: #06110c;
+      border-radius: 50%;
+      background: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ROI */
+
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+    }
+
+    .roi-panel {
+      padding: clamp(30px, 5vw, 52px);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .roi-panel h3 {
+      margin: 18px 0 26px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.35;
+    }
+
+    .roi-panel p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .formula-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 25px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .formula-row span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .formula-row strong {
+      font-size: clamp(20px, 2.5vw, 28px);
+    }
+
+    .formula-row.result strong {
+      color: var(--accent);
+      font-size: clamp(28px, 4vw, 42px);
+    }
+
+    /* PRICE */
 
     .price-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 330px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      background: rgba(13, 16, 15, 0.86);
+    }
+
+    .price-card.featured {
+      border-color: rgba(115, 242, 187, 0.5);
+      background:
+        linear-gradient(
+          145deg,
+          var(--accent-soft),
+          transparent 55%
+        ),
+        var(--surface);
+    }
+
+    .price-card h3 {
+      margin: 20px 0 10px;
+      font-size: 21px;
+    }
+
+    .price-value {
+      color: var(--accent);
+      font-size: clamp(27px, 3.5vw, 39px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+    }
+
+    .price-card p {
+      margin: 17px 0 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .price-card small {
+      display: block;
+      margin-top: auto;
+      color: var(--muted-2);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .price-note {
+      margin-top: 24px;
+      color: var(--muted-2);
+      font-size: 11px;
+    }
+
+    /* SAFETY */
+
+    .safety-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(40px, 8vw, 100px);
+      align-items: start;
+    }
+
+    .safety-copy h2 {
+      margin: 18px 0 25px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.3;
+    }
+
+    .safety-copy p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .safety-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .safety-item {
+      min-height: 120px;
+      padding: 23px;
+      background: var(--bg-soft);
+    }
+
+    .safety-item strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 15px;
+    }
+
+    .safety-item p {
+      color: var(--muted-2);
+      font-size: 11px;
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    summary {
+      position: relative;
+      padding: 27px 55px 27px 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before,
+    summary::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      width: 16px;
+      height: 1px;
+      background: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    summary::after {
+      transform: rotate(90deg);
+    }
+
+    details[open] summary::after {
+      transform: rotate(0);
+    }
+
+    .faq-answer {
+      max-width: 850px;
+      padding: 0 55px 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CTA */
+
+    .cta {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background: var(--surface);
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 50% 0,
+        rgba(115, 242, 187, 0.13),
+        transparent 45%
+      );
+      pointer-events: none;
+    }
+
+    .cta .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta h2 {
+      max-width: 900px;
+      margin: 20px auto;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.25;
+      letter-spacing: -0.045em;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 42px 0;
+      color: var(--muted-2);
+      background: #060706;
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-copy {
+      text-align: right;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 980px) {
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero-grid {
         grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .section-description {
+        padding-top: 25px;
+      }
+
+      .problem-grid,
+      .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flow-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px 0;
+      }
+
+      .flow-item:nth-child(3)::after {
+        display: none;
+      }
+
+      .case-grid,
+      .roi-grid,
+      .safety-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .service {
-        padding: 30px;
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 32px, var(--max-width));
+      }
+
+      .header-inner {
+        min-height: 64px;
+      }
+
+      .logo-copy strong {
+        font-size: 16px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      nav {
+        position: fixed;
+        top: 64px;
+        right: 0;
+        left: 0;
+        display: grid;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        border-bottom: 1px solid transparent;
+        background: rgba(8, 10, 9, 0.98);
+        opacity: 0;
+        transition:
+          max-height 0.3s ease,
+          opacity 0.2s ease;
+      }
+
+      .menu-open nav {
+        max-height: 500px;
+        border-color: var(--line);
+        opacity: 1;
+      }
+
+      nav a,
+      nav a:not(.nav-cta) {
+        display: block;
+        padding: 17px 24px;
+        border-top: 1px solid var(--line);
+      }
+
+      nav .nav-cta {
+        color: #06110c;
+        border: 0;
+        background: var(--accent);
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 125px 0 75px;
+      }
+
+      .hero h1 {
+        font-size: clamp(43px, 14vw, 64px);
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-side {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 23px 0 0;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .hero-side div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 10px 0;
+      }
+
+      .hero-side strong {
+        margin: 0;
+        font-size: 21px;
+      }
+
+      .stats-grid,
+      .problem-grid,
+      .service-grid,
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .principle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .principle-divider {
+        width: 100%;
+        min-height: 1px;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .flow-grid {
+        grid-template-columns: 1fr;
+        border-top: 0;
+      }
+
+      .flow-item {
+        padding: 20px 0 20px 28px;
+        border-left: 1px solid var(--line);
+      }
+
+      .flow-item:not(:last-child)::after {
+        content: "↓";
+        top: auto;
+        right: auto;
+        bottom: -16px;
+        left: -7px;
+      }
+
+      .case-flow,
+      .safety-list {
+        grid-template-columns: 1fr;
+      }
+
+      .formula-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .footer-inner {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .footer-copy {
+        text-align: left;
+      }
     }
 
-}
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
-</style>
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
-
 <body>
-
-<header>
-
-<div class="container header-inner">
-
-<div class="logo">
-電脳機巧
-<span>DENNOU KIKOU</span>
-</div>
-
-<nav>
-<a href="#about">ABOUT</a>
-<a href="#service">SERVICE</a>
-<a href="#flow">FLOW</a>
-<a href="#price">PRICE</a>
-<a href="#contact">CONTACT</a>
-</nav>
-
-</div>
-
-</header>
-
-
-<!-- =========================
-     HERO
-========================= -->
-
-<section class="hero">
-
-<div class="container hero-content">
-
-<div class="hero-label">
-BUSINESS AUTOMATION
-</div>
-
-<h1>
-仕事の仕組みを、<br>
-<span>巧くする。</span>
-</h1>
-
-<p>
-小さな会社の「面倒な仕事」を、
-AI・IT・自動化技術で仕組みに変える。
-</p>
-
-<a
-href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor"
-class="btn"
-target="_blank"
-rel="noopener"
->
-無料相談はこちら →
-</a>
-
-</div>
-
-</section>
-
-
-<!-- =========================
-     ABOUT
-========================= -->
-
-<section id="about">
-
-<div class="container">
-
-<div class="section-number">
-01 / ABOUT
-</div>
-
-<h2>
-AIを導入するだけでは、<br>
-仕事は変わらない。
-</h2>
-
-<p class="section-description">
-
-電脳機巧は、
-AIそのものを売るのではなく、
-「仕事の仕組み」を改善します。
-
-Excel、Googleスプレッドシート、
-定型作業、情報整理など。
-
-今ある仕事を見直し、
-必要な部分を自動化・効率化します。
-
-</p>
-
-</div>
-
-</section>
-
-
-<!-- =========================
-     PROBLEM
-========================= -->
-
-<section>
-
-<div class="container">
-
-<div class="section-number">
-02 / PROBLEM
-</div>
-
-<h2>
-こんな仕事、<br>
-まだ人がやっていませんか？
-</h2>
-
-<div class="problem-grid">
-
-<div class="problem">
-
-<div class="problem-number">
-01
-</div>
-
-<h3>
-毎日同じ入力作業
-</h3>
-
-<p>
-Excelやスプレッドシートへの
-繰り返し入力を自動化します。
-</p>
-
-</div>
-
-
-<div class="problem">
-
-<div class="problem-number">
-02
-</div>
-
-<h3>
-面倒な集計作業
-</h3>
-
-<p>
-複数のデータをまとめ、
-自動で集計できる仕組みにします。
-</p>
-
-</div>
-
-
-<div class="problem">
-
-<div class="problem-number">
-03
-</div>
-
-<h3>
-同じ文章を何度も作る
-</h3>
-
-<p>
-AIを活用して、
-文章作成や情報整理を効率化します。
-</p>
-
-</div>
-
-
-<div class="problem">
-
-<div class="problem-number">
-04
-</div>
-
-<h3>
-人にしか分からない仕事
-</h3>
-
-<p>
-属人化している業務を整理し、
-誰でも対応できる仕組みにします。
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================
-     SERVICE
-========================= -->
-
-<section id="service">
-
-<div class="container">
-
-<div class="section-number">
-03 / SERVICE
-</div>
-
-<h2>
-電脳機巧ができること
-</h2>
-
-<p class="section-description">
-現在の業務をヒアリングし、
-「どこを変えれば楽になるか」を考えます。
-</p>
-
-
-<div class="services">
-
-
-<div class="service">
-
-<div class="service-number">
-SERVICE 01
-</div>
-
-<h3>
-業務分析
-</h3>
-
-<p>
-現在行っている作業を整理し、
-無駄・重複・自動化できる部分を
-見つけます。
-</p>
-
-</div>
-
-
-<div class="service">
-
-<div class="service-number">
-SERVICE 02
-</div>
-
-<h3>
-業務自動化
-</h3>
-
-<p>
-GoogleスプレッドシートやGAS、
-各種サービスを組み合わせ、
-繰り返し作業を自動化します。
-</p>
-
-</div>
-
-
-<div class="service">
-
-<div class="service-number">
-SERVICE 03
-</div>
-
-<h3>
-データ・Excel改善
-</h3>
-
-<p>
-複雑なExcelやスプレッドシートを整理し、
-入力・集計・管理を効率化します。
-</p>
-
-</div>
-
-
-<div class="service">
-
-<div class="service-number">
-SERVICE 04
-</div>
-
-<h3>
-AI活用による効率化
-</h3>
-
-<p>
-ChatGPTなどのAIを活用し、
-文章作成・情報整理・データ処理などを
-効率化します。
-</p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================
-     FLOW
-========================= -->
-
-<section id="flow">
-
-<div class="container">
-
-<div class="section-number">
-04 / FLOW
-</div>
-
-<h2>
-改善までの流れ
-</h2>
-
-<div class="flow">
-
-
-<div class="flow-item">
-
-<div class="flow-number">
-01
-</div>
-
-<h3>
-相談
-</h3>
-
-<p>
-まずは現在の
-お悩みをお聞きします。
-</p>
-
-</div>
-
-
-<div class="flow-item">
-
-<div class="flow-number">
-02
-</div>
-
-<h3>
-ヒアリング
-</h3>
-
-<p>
-実際の業務内容を
-確認します。
-</p>
-
-</div>
-
-
-<div class="flow-item">
-
-<div class="flow-number">
-03
-</div>
-
-<h3>
-改善提案
-</h3>
-
-<p>
-自動化・効率化できる
-部分をご提案します。
-</p>
-
-</div>
-
-
-<div class="flow-item">
-
-<div class="flow-number">
-04
-</div>
-
-<h3>
-構築
-</h3>
-
-<p>
-実際に仕組みを
-構築します。
-</p>
-
-</div>
-
-
-<div class="flow-item">
-
-<div class="flow-number">
-05
-</div>
-
-<h3>
-運用
-</h3>
-
-<p>
-導入後も必要に応じて
-サポートします。
-</p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================
-     PRICE
-========================= -->
-
-<section id="price">
-
-<div class="container">
-
-<div class="section-number">
-05 / PRICE
-</div>
-
-<h2>
-料金
-</h2>
-
-<p class="section-description">
-業務内容によって必要な作業が異なるため、
-まずは内容を確認した上でお見積もりします。
-</p>
-
-
-<div class="price-grid">
-
-
-<div class="price">
-
-<h3>
-業務改善相談
-</h3>
-
-<div class="price-value">
-無料
-</div>
-
-<p>
-まずは現在のお悩みを
-お聞かせください。
-</p>
-
-</div>
-
-
-<div class="price">
-
-<h3>
-業務改善・自動化
-</h3>
-
-<div class="price-value">
-30,000円〜
-</div>
-
-<p>
-業務内容・作業量に応じて
-個別にお見積もりします。
-</p>
-
-</div>
-
-
-<div class="price">
-
-<h3>
-継続サポート
-</h3>
-
-<div class="price-value">
-10,000円〜 / 月
-</div>
-
-<p>
-運用後の修正・改善・
-追加対応などをサポートします。
-</p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =========================
-     CONTACT
-========================= -->
-
-<section id="contact" class="cta">
-
-<div class="container">
-
-<div class="section-number">
-06 / CONTACT
-</div>
-
-<h2>
-「これ、もっと楽にできない？」
-</h2>
-
-<p>
-そんな相談からでも構いません。
-まずはお気軽にご相談ください。
-</p>
-
-<a
-href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor"
-class="btn"
-target="_blank"
-rel="noopener"
->
-無料相談はこちら →
-</a>
-
-</div>
-
-</section>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-<div class="container">
-
-<p>
-電脳機巧
-</p>
-
-<p>
-© DENNOU KIKOU
-</p>
-
-</div>
-
-</footer>
-
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="電脳機巧 トップへ">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-copy">
+          <strong>電脳機巧</strong>
+          <small>DENNOU KIKOU</small>
+        </span>
+      </a>
+
+      <nav id="global-nav" aria-label="メインナビゲーション">
+        <a href="#about">ABOUT</a>
+        <a href="#service">SERVICE</a>
+        <a href="#case">CASE</a>
+        <a href="#price">PRICE</a>
+        <a href="#flow">FLOW</a>
+
+        <a
+          class="nav-cta"
+          href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          無料相談
+        </a>
+      </nav>
+
+      <button
+        class="menu-button"
+        type="button"
+        aria-label="メニューを開く"
+        aria-controls="global-nav"
+        aria-expanded="false"
+      >
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">
+            BUSINESS AUTOMATION / AI IMPLEMENTATION
+          </p>
+
+          <h1>
+            仕事の仕組みを、<br>
+            <span>巧くする。</span>
+          </h1>
+
+          <p class="hero-lead">
+            小さな会社の「面倒な仕事」を、AI・IT・自動化技術で仕組みに変える。
+            電脳機巧は、ツールの導入ではなく、時間削減・ミス削減・属人化解消につながる業務改善を支援します。
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="button"
+              href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              無料で相談する →
+            </a>
+
+            <a class="button button-secondary" href="#case">
+              改善事例を見る
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div>
+            <p>START SMALL</p>
+            <strong>小さく試す</strong>
+          </div>
+
+          <div>
+            <p>HUMAN IN THE LOOP</p>
+            <strong>人が確認する</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat">
+          <span class="label">TARGET</span>
+          <strong>1業務から</strong>
+          <p>対象を絞り、短期間で検証します。</p>
+        </div>
+
+        <div class="stat">
+          <span class="label">APPROACH</span>
+          <strong>PoCから</strong>
+          <p>実際に動く小さなデモを先に作ります。</p>
+        </div>
+
+        <div class="stat">
+          <span class="label">SAFETY</span>
+          <strong>人間確認</strong>
+          <p>高リスク操作は原則として人が承認します。</p>
+        </div>
+
+        <div class="stat">
+          <span class="label">SUPPORT</span>
+          <strong>導入後も</strong>
+          <p>監視・改善・保守まで継続支援します。</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="principle" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-number">01 / ABOUT</p>
+            <h2>
+              AIを導入するだけでは、<br>
+              仕事は変わらない。
+            </h2>
+          </div>
+
+          <p class="section-description">
+            AIを使うこと自体が目的になると、費用や運用負担だけが増えることがあります。
+            先に業務を整理し、どこを、どの程度、どの方法で改善するかを決めることが重要です。
+          </p>
+        </div>
+
+        <div class="principle-grid">
+          <div class="principle-block">
+            <span class="label">WE DO NOT SELL</span>
+            <h3>AIを売らない。</h3>
+            <p>
+              ChatGPT、Claude、AIエージェントなど、特定の技術を導入することだけを目的にはしません。
+            </p>
+          </div>
+
+          <div class="principle-divider" aria-hidden="true"></div>
+
+          <div class="principle-block">
+            <span class="label">WE DELIVER</span>
+            <h3 class="accent">業務改善を売る。</h3>
+            <p>
+              時間削減、ミス削減、対応速度の向上、売上機会の増加、属人化の解消という結果を目指します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-number">02 / PROBLEM</p>
+            <h2>
+              その繰り返し作業、<br>
+              仕組みに変えられます。
+            </h2>
+          </div>
+
+          <p class="section-description">
+            毎日・毎週発生する作業ほど、小さな改善が大きな効果につながります。
+            まずは、頻度が高く、定型的で、失敗時の影響が比較的小さい業務から着手します。
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="card">
+            <span class="card-number">01</span>
+            <h3>コピー・転記が多い</h3>
+            <p>
+              フォーム、メール、Excel、スプレッドシート間の繰り返し入力を減らします。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">02</span>
+            <h3>集計に時間がかかる</h3>
+            <p>
+              複数のデータを整理し、自動で集計・更新できる仕組みを作ります。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">03</span>
+            <h3>問い合わせが多い</h3>
+            <p>
+              問い合わせの分類、回答案の作成、担当者通知までを効率化します。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">04</span>
+            <h3>情報検索に時間がかかる</h3>
+            <p>
+              FAQや社内情報を整理し、必要な情報を探しやすくします。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">05</span>
+            <h3>入力ミスが発生する</h3>
+            <p>
+              入力値検証、ルール処理、構造化データでヒューマンエラーを抑えます。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">06</span>
+            <h3>担当者しか分からない</h3>
+            <p>
+              業務手順を見える化し、誰でも対応できる状態を目指します。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="service">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-number">03 / SERVICE</p>
+            <h2>
+              診断から運用まで、<br>
+              一つの流れで支援。
+            </h2>
+          </div>
+
+          <p class="section-description">
+            現在の業務と利用サービスを確認し、必要な範囲だけを設計します。
+            Google Workspace、AI API、ワークフロー自動化、データベース、Webアプリ等を案件に合わせて組み合わせます。
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="card service-card">
+            <span class="card-number">SERVICE 01</span>
+            <h3>AI業務診断・改善設計</h3>
+            <p>
+              業務時間、発生頻度、ミス、利用システムを整理し、改善候補と優先順位を明確にします。
+            </p>
+
+            <ul class="service-list">
+              <li>業務ヒアリング</li>
+              <li>ROI・削減時間の試算</li>
+              <li>自動化候補の選定</li>
+              <li>人間確認ポイントの整理</li>
+            </ul>
+          </article>
+
+          <article class="card service-card">
+            <span class="card-number">SERVICE 02</span>
+            <h3>AI業務自動化</h3>
+            <p>
+              定型作業をワークフロー化し、入力・分類・転記・集計・通知等を自動化します。
+            </p>
+
+            <ul class="service-list">
+              <li>Forms / Sheets / Apps Script</li>
+              <li>メール・Slack・CRM連携</li>
+              <li>AI APIによる分類・文章生成</li>
+              <li>ログ・エラー処理・通知</li>
+            </ul>
+          </article>
+
+          <article class="card service-card">
+            <span class="card-number">SERVICE 03</span>
+            <h3>AI導入支援</h3>
+            <p>
+              ChatGPTやClaude等を企業で安全かつ効果的に利用するための環境とルールを整えます。
+            </p>
+
+            <ul class="service-list">
+              <li>利用サービス・プラン選定</li>
+              <li>権限・アカウント設計</li>
+              <li>社内AI利用ルール</li>
+              <li>プロンプト・教育・効果測定</li>
+            </ul>
+          </article>
+
+          <article class="card service-card">
+            <span class="card-number">SERVICE 04</span>
+            <h3>AIエージェント・運用保守</h3>
+            <p>
+              必要な案件だけをエージェント化し、導入後の監視・改善・保守まで支援します。
+            </p>
+
+            <ul class="service-list">
+              <li>ツール・権限・終了条件の設計</li>
+              <li>人間承認を含む安全設計</li>
+              <li>API・ログ・利用費の監視</li>
+              <li>FAQ・プロンプトの継続改善</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-number">04 / FLOW</p>
+            <h2>相談から導入後まで。</h2>
+          </div>
+
+          <p class="section-description">
+            最初から大きなシステムを作らず、業務ヒアリングと小規模PoCで効果を確かめてから本実装へ進みます。
+          </p>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-item">
+            <span class="card-number">01</span>
+            <strong>相談</strong>
+            <p>現在のお悩みを確認</p>
+          </div>
+
+          <div class="flow-item">
+            <span class="card-number">02</span>
+            <strong>ヒアリング</strong>
+            <p>時間・頻度・ミス・費用を整理</p>
+          </div>
+
+          <div class="flow-item">
+            <span class="card-number">03</span>
+            <strong>改善提案</strong>
+            <p>対象業務とROIを確認</p>
+          </div>
+
+          <div class="flow-item">
+            <span class="card-number">04</span>
+            <strong>PoC</strong>
+            <p>小さなデモで検証</p>
+          </div>
+
+          <div class="flow-item">
+            <span class="card-number">05</span>
+            <strong>本実装</strong>
+            <p>テスト・導入・引き継ぎ</p>
+          </div>
+
+          <div class="flow-item">
+            <span class="card-number">06</span>
+            <strong>運用保守</strong>
+            <p>監視・修正・継続改善</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case" id="case">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-number">05 / USE CASE</p>
+            <h2>
+              問い合わせ対応を、<br>
+              AIで支援する。
+            </h2>
+          </div>
+
+          <p class="section-description">
+            問い合わせの分類と回答案生成を自動化。
+            AIが下書きを作り、最終送信は担当者が確認する方式から始めます。
+          </p>
+        </div>
+
+        <div class="case-grid">
+          <article class="case-copy">
+            <span class="label">INQUIRY ASSISTANT</span>
+
+            <h3>
+              問い合わせ分類<br>
+              ＋ 回答案生成
+            </h3>
+
+            <p>
+              category、priority、draft_reply、needs_human_review、reason等を構造化して保存。
+              担当者は分類・根拠・回答案をまとめて確認できます。
+            </p>
+
+            <div class="human-check">
+              完全自動返信にはせず、クレーム、契約変更、返金、法的判断等は必ず人間が確認します。
+            </div>
+          </article>
+
+          <div class="case-flow">
+            <div class="case-step"><span>01</span>Webフォーム</div>
+            <div class="case-step"><span>02</span>Google Sheets</div>
+            <div class="case-step"><span>03</span>Apps Script</div>
+            <div class="case-step"><span>04</span>AI API</div>
+            <div class="case-step"><span>05</span>問い合わせ分類</div>
+            <div class="case-step"><span>06</span>FAQ・会社情報参照</div>
+            <div class="case-step"><span>07</span>回答案生成</div>
+            <div class="case-step"><span>08</span>担当者通知</div>
+            <div class="case-step"><span>09</span>人間確認</div>
+            <div class="case-step"><span>10</span>顧客へ返信</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roi">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-number">06 / ROI</p>
+            <h2>
+              「AIがすごい」ではなく、<br>
+              数字で効果を見る。
+            </h2>
+          </div>
+
+          <p class="section-description">
+            現状、導入後、削減量を数字で確認します。
+            以下は、1回10分の作業が月300回発生する場合の試算例です。
+          </p>
+        </div>
+
+        <div class="roi-grid">
+          <article class="roi-panel">
+            <span class="label">BUSINESS IMPACT</span>
+
+            <h3>
+              改善対象を、<br>
+              時間と費用で判断。
+            </h3>
+
+            <p>
+              効果が大きい業務から着手することで、過剰な開発を避け、導入判断を分かりやすくします。
+              削減率は実際の業務とPoCの結果に基づいて検証します。
+            </p>
+          </article>
+
+          <article class="roi-panel">
+            <div class="formula-row">
+              <span>現在の作業時間</span>
+              <strong>10分 / 回</strong>
+            </div>
+
+            <div class="formula-row">
+              <span>月間回数</span>
+              <strong>300回</strong>
+            </div>
+
+            <div class="formula-row">
+              <span>現在の月間作業時間</span>
+              <strong>50時間</strong>
+            </div>
+
+            <div class="formula-row">
+              <span>想定削減率</span>
+              <strong>70%</strong>
+            </div>
+
+            <div class="formula-row result">
+              <span>月間削減時間</span>
+              <strong>35時間</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-number">07 / PRICE</p>
+            <h2>
+              小さく試し、<br>
+              必要な範囲だけ作る。
+            </h2>
+          </div>
+
+          <p class="section-description">
+            業務内容、利用人数、外部API、データの機密性、障害時の影響、保守責任等を確認してお見積もりします。
+          </p>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card">
+            <span class="label">DIAGNOSIS</span>
+            <h3>AI業務診断</h3>
+            <div class="price-value">1〜3万円</div>
+            <p>
+              ヒアリング、課題整理、改善候補、優先順位、概算ROIを整理します。
+            </p>
+            <small>業務範囲・調査量により個別見積</small>
+          </article>
+
+          <article class="price-card featured">
+            <span class="label">PROOF OF CONCEPT</span>
+            <h3>小規模PoC / デモ</h3>
+            <div class="price-value">3〜10万円</div>
+            <p>
+              対象業務を絞り、実際に動く小さなデモで効果とリスクを確認します。
+            </p>
+            <small>本実装前の検証におすすめ</small>
+          </article>
+
+          <article class="price-card">
+            <span class="label">AUTOMATION</span>
+            <h3>1業務の小規模自動化</h3>
+            <div class="price-value">5〜30万円</div>
+            <p>
+              設計、実装、テスト、導入、ドキュメント作成まで対応します。
+            </p>
+            <small>複数システム連携・高度自動化は個別見積</small>
+          </article>
+
+          <article class="price-card">
+            <span class="label">SUPPORT</span>
+            <h3>月額保守</h3>
+            <div class="price-value">1〜5万円 / 月</div>
+            <p>
+              動作確認、ログ・APIエラー確認、FAQ更新、軽微修正等を行います。
+            </p>
+            <small>新機能・大幅仕様変更等は別見積</small>
+          </article>
+
+          <article class="price-card">
+            <span class="label">AI AGENT</span>
+            <h3>AIエージェント</h3>
+            <div class="price-value">個別見積</div>
+            <p>
+              利用ツール、権限、制約、終了条件、人間承認を含めて設計します。
+            </p>
+            <small>必要性と安全性を確認した案件のみ</small>
+          </article>
+
+          <article class="price-card">
+            <span class="label">CONSULTATION</span>
+            <h3>初回相談</h3>
+            <div class="price-value">無料</div>
+            <p>
+              対象業務、現在の課題、利用サービス、改善したい指標をお聞きします。
+            </p>
+            <small>相談内容に応じて次の進め方をご案内</small>
+          </article>
+        </div>
+
+        <p class="price-note">
+          ※ 上記は営業開始時の仮価格・試験価格の目安であり、市場価格や成果を保証するものではありません。
+          API費、クラウド費、外部ツール費等は案件ごとに確認します。
+        </p>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="container safety-grid">
+        <div class="safety-copy">
+          <p class="section-number">08 / SAFETY</p>
+
+          <h2>
+            便利さと同じだけ、<br>
+            安全性を設計する。
+          </h2>
+
+          <p>
+            AIの誤回答、Prompt Injection、秘密情報漏えい、権限過大、API費の増加等を想定。
+            本番環境では、権限制御・テスト・監視・復旧手順まで含めて設計します。
+          </p>
+        </div>
+
+        <div class="safety-list">
+          <article class="safety-item">
+            <strong>秘密情報を分離</strong>
+            <p>
+              APIキーをコードやGitHubへ保存せず、適切なSecret管理を行います。
+            </p>
+          </article>
+
+          <article class="safety-item">
+            <strong>最小権限</strong>
+            <p>
+              読み取り・書き込み・削除等の権限を必要な範囲に限定します。
+            </p>
+          </article>
+
+          <article class="safety-item">
+            <strong>人間承認</strong>
+            <p>
+              送信、予約登録、CRM変更、返金、決済等に承認ポイントを設けます。
+            </p>
+          </article>
+
+          <article class="safety-item">
+            <strong>継続テスト</strong>
+            <p>
+              正常系、FAQ外、長文、APIエラー、悪意ある命令等を試します。
+            </p>
+          </article>
+
+          <article class="safety-item">
+            <strong>環境分離</strong>
+            <p>
+              開発環境と本番環境を分け、アクセス権限と利用上限を設定します。
+            </p>
+          </article>
+
+          <article class="safety-item">
+            <strong>監視と復旧</strong>
+            <p>
+              ログ、API費、エラーを監視し、手動運用への切替方法も準備します。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-number">09 / FAQ</p>
+            <h2>よくあるご質問。</h2>
+          </div>
+
+          <p class="section-description">
+            具体的な技術が分からなくても問題ありません。
+            現在の作業と困っている点からお聞きします。
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>何を自動化できるか分かりません。</summary>
+            <div class="faq-answer">
+              毎日・毎週繰り返す作業、コピー・転記、集計、問い合わせ対応、情報検索などを確認し、頻度・時間・定型性・失敗時の影響から候補を整理します。
+            </div>
+          </details>
+
+          <details>
+            <summary>最初からAIエージェントを作りますか？</summary>
+            <div class="faq-answer">
+              いいえ。処理順序が固定されている業務は、通常のワークフロー自動化を優先します。状況判断やツール選択が必要な部分だけ、AIエージェント化を検討します。
+            </div>
+          </details>
+
+          <details>
+            <summary>顧客データや個人情報をAIへ入力しても大丈夫ですか？</summary>
+            <div class="faq-answer">
+              一律には判断できません。利用目的、情報の種類、AIサービス、契約プラン、学習利用条件、保存期間、顧客契約、社内規程等を確認します。
+            </div>
+          </details>
+
+          <details>
+            <summary>AIの回答をそのまま顧客へ送信しますか？</summary>
+            <div class="faq-answer">
+              最初は回答案をAIが作成し、最終送信は人間が確認する方式を推奨します。クレーム、返金、契約変更、法的判断等は必ず人間確認を入れます。
+            </div>
+          </details>
+
+          <details>
+            <summary>導入後の修正や運用も依頼できますか？</summary>
+            <div class="faq-answer">
+              はい。動作確認、APIエラー・ログ確認、FAQ更新、プロンプト微調整、軽微修正等を、契約した範囲で対応します。
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <p class="section-number">10 / CONTACT</p>
+
+        <h2>「これ、もっと楽にできない？」</h2>
+
+        <p>
+          そんな相談からで構いません。
+          現在の業務を一緒に整理し、小さく試せる改善方法をご提案します。
+        </p>
+
+        <a
+          class="button"
+          href="https://docs.google.com/forms/d/e/1FAIpQLScmxCfj18qnb_EeDiAxS17caPlppw10mZlFxMAdg_gPfj_N2g/viewform?usp=publish-editor"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          無料相談はこちら →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="logo" href="#top" aria-label="電脳機巧 トップへ">
+        <span class="logo-mark" aria-hidden="true"></span>
+
+        <span class="logo-copy">
+          <strong>電脳機巧</strong>
+          <small>DENNOU KIKOU</small>
+        </span>
+      </a>
+
+      <div class="footer-copy">
+        <p>AI業務自動化・AI導入支援</p>
+        <p>© DENNOU KIKOU</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelectorAll("nav a");
+
+    function closeMenu() {
+      body.classList.remove("menu-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "メニューを開く");
+    }
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = body.classList.toggle("menu-open");
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "メニューを閉じる" : "メニューを開く"
+      );
+    });
+
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 700) {
+        closeMenu();
+      }
+    });
+  </script>
 </body>
 </html>
